@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f6f8fc"/>
+<rect x="70" y="60" width="1060" height="510" rx="28" fill="#ffffff" stroke="#e3e8f1"/>
+<rect x="110" y="100" width="300" height="38" rx="19" fill="#edf0ff"/>
+<text x="130" y="125" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#3438af">FREE • OFFLINE • PRIVATE</text>
+<text x="110" y="205" font-family="Arial, sans-serif" font-size="58" font-weight="800" fill="#162238">JPG to WebP Converter</text>
+<text x="110" y="255" font-family="Arial, sans-serif" font-size="25" fill="#6b778e">Batch convert JPG, PNG and WebP to WebP in your browser.</text>
+<rect x="110" y="300" width="980" height="150" rx="20" fill="#edf0ff" stroke="#4b53d9" stroke-dasharray="10 8" stroke-width="3"/>
+<text x="600" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#162238">Drop your images here</text>
+<text x="600" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#6b778e">Quality 85 • Max width 1200 px • Download ZIP</text>
+<rect x="820" y="480" width="270" height="56" rx="14" fill="#4b53d9"/>
+<text x="955" y="516" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Convert to WebP</text>
+</svg>
