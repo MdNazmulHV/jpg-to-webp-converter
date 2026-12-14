@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free offline JPG, JPEG, PNG and WebP to WebP converter. Batch convert images in your browser with quality and resize controls. No uploads, no account, private by design.">
+<meta name="keywords" content="jpg to webp, png to webp, image converter, webp converter, offline, batch convert">
+<meta property="og:title" content="JPG to WebP Converter">
+<meta property="og:description" content="Batch convert JPG, PNG and WebP images to WebP in your browser. Private, offline, free.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4b53d9">
+<title>JPG to WebP Converter | Free Offline Batch Tool</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#162238;--muted:#6b778e;--primary:#4b53d9;--primary-dark:#3438af;--line:#e3e8f1;--soft:#edf0ff;--success:#167f63;--danger:#b73549;--shadow:0 18px 50px rgba(30,45,80,.07);color-scheme:light}
+html[data-theme=dark]{--bg:#0d1220;--panel:#161d31;--ink:#eef2ff;--muted:#a7b0c6;--primary:#7c84ff;--primary-dark:#9aa1ff;--line:#2a3552;--soft:#232c4a;--success:#3ecf9b;--danger:#ff7b8f;--shadow:0 18px 50px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(circle at 90% 2%,var(--soft) 0,transparent 34%),var(--bg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:1080px;padding:32px 20px 60px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;padding:6px 12px;border-radius:99px;color:var(--primary-dark);background:var(--soft);font-size:12px;font-weight:750;letter-spacing:.035em}
+h1{margin:16px 0 5px;font-size:clamp(29px,5vw,46px);letter-spacing:-.045em;line-height:1.12}
+.subtitle{color:var(--muted);margin:12px 0 28px;font-size:16px;max-width:760px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.drop{display:block;padding:45px 24px;text-align:center;border:2px dashed var(--primary);border-radius:20px;background:var(--soft);cursor:pointer;transition:.2s}
+.drop.dragging{transform:scale(1.01);outline:3px solid var(--primary)}
+.drop:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.drop svg{display:block;margin:0 auto 14px;color:var(--primary)}
+.drop strong{display:block;font-size:19px;margin-bottom:6px}.drop span{color:var(--muted)}
+#fileInput{display:none}
+.controls{padding:24px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:end}
+.control-title{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+input[type=range]{accent-color:var(--primary);width:100%;height:25px;cursor:pointer}
+select,input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit}
+.hints{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px}
+button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:12px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.48}.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme=dark] .primary{color:#0d1220}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:29px 2px 13px;flex-wrap:wrap}
+.summary h2{font-size:19px;margin:0}.summary p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.results{overflow:hidden}.empty{padding:38px 25px;text-align:center;color:var(--muted)}
+.item{padding:16px 20px;display:grid;grid-template-columns:64px 64px minmax(0,1fr) auto;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}.preview{width:64px;height:64px;object-fit:cover;background:var(--soft);border-radius:10px;border:1px solid var(--line)}
+.preview-label{font-size:10px;color:var(--muted);text-align:center;margin-top:3px}
+.filename{font-weight:750;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.status{font-size:12px;font-weight:700;margin-top:4px}.status.ready{color:var(--success)}.status.error{color:var(--danger)}.status.queued{color:var(--muted)}
+.item-actions{display:flex;align-items:center;gap:8px}.small{padding:9px 12px;font-size:12px}
+.remove{width:34px;height:34px;padding:0;font-size:20px;line-height:1;border:0;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin:22px 0}
+.message{min-height:24px;margin-top:12px;color:var(--muted);font-size:13px}.message.error{color:var(--danger)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.feature{padding:18px}.feature strong{display:block;margin-bottom:5px}.feature p{margin:0;color:var(--muted);font-size:13px}
+@media(max-width:820px){.controls{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
+@media(max-width:680px){.shell{padding:28px 14px 35px}.item{padding:13px 12px;grid-template-columns:50px 50px minmax(0,1fr)}.preview{width:50px;height:50px}.item-actions{grid-column:1/-1}.buttons button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="top"><span class="eyebrow">FREE • OFFLINE • PRIVATE • NO UPLOAD</span><button type="button" id="themeBtn" aria-label="Toggle dark mode">Dark mode</button></div>
+<h1>JPG to WebP Converter</h1>
+<p class="subtitle">Batch convert JPG, JPEG, PNG and WebP images to WebP in seconds. Everything happens in your browser. No uploads, no account, no internet needed after the page loads.</p>
+
+<label class="drop" id="dropZone" for="fileInput" role="button" tabindex="0" aria-label="Choose images or drop them here">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><path d="m12 17 3-3"/></svg>
+<strong>Drop your images here</strong><span>or click to browse • JPG, JPEG, PNG, WebP • Multiple files supported</span>
+</label>
+<input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label="Choose images">
+
+<section class="panel controls" aria-label="Conversion settings">
+<div><div class="control-title"><label for="quality">WebP quality</label><span id="qualityValue">85%</span></div>
+<input id="quality" type="range" min="10" max="100" value="85" step="1"><div class="hints"><span>Smaller file</span><span>Higher quality</span></div></div>
+<div><div class="control-title"><label for="maxWidth">Resize max width</label></div>
+<select id="maxWidth"><option value="0">Original size</option><option value="1920">1920 px</option><option value="1600">1600 px</option><option value="1200" selected>1200 px, good for web</option><option value="800">800 px</option><option value="400">400 px, thumbnail</option></select>
+<div class="hints"><span>Height scales automatically</span></div></div>
+<div><div class="control-title"><label for="preset">Preset</label></div>
+<select id="preset"><option value="custom">Custom</option><option value="web" selected>Web balanced, 85 percent, 1200 px</option><option value="small">Smallest, 65 percent, 800 px</option><option value="quality">High quality, 95 percent, original</option></select>
+<div class="hints"><span>Presets set quality and width</span></div></div>
+</section>
+<div class="buttons"><button type="button" id="clearBtn" disabled>Clear all</button><button type="button" id="downloadAllBtn" disabled>Download all as ZIP</button><button class="primary" type="button" id="convertBtn" disabled>Convert to WebP</button></div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<section aria-label="Image list">
+<div class="summary"><div><h2>Your images <span id="count">(0)</span></h2><p id="summaryText">Add images to get started.</p></div></div>
+<div class="panel results" id="results"><div class="empty">No images selected yet.</div></div>
+</section>
+
+<section class="features" aria-label="Features">
+<div class="panel feature"><strong>Private by design</strong><p>Files never leave your device. Conversion uses your browser canvas engine.</p></div>
+<div class="panel feature"><strong>Batch and ZIP</strong><p>Convert many images at once and download one ZIP, built locally with no library.</p></div>
+<div class="panel feature"><strong>Smaller web images</strong><p>Quality 85 and max width 1200 px is a strong default for websites and galleries.</p></div>
+</section>
+<p class="foot">Built by Md. Nazmul Hasan Bhuiyan. Supports JPG, JPEG, PNG and WebP input. Output is always WebP.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const input=$('fileInput'),dropZone=$('dropZone'),quality=$('quality'),maxWidth=$('maxWidth'),preset=$('preset');
+const state=[];let busy=false,nextId=1;
+const savedTheme=localStorage.getItem('webp-converter-theme');
+if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
+function syncThemeBtn(){$('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';}
+syncThemeBtn();
+$('themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('webp-converter-theme',next);syncThemeBtn();});
+function sizeText(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+function status(msg,isError=false){$('message').textContent=msg;$('message').classList.toggle('error',isError);}
+function validImage(file){return ['image/jpeg','image/png','image/webp'].includes(file.type)||(/\.(jpe?g|png|webp)$/i.test(file.name)&&!file.type);}
+function addFiles(files){if(busy)return;let added=0,skipped=0;for(const file of files){if(!validImage(file)){skipped++;continue;}state.push({id:nextId++,file,thumb:URL.createObjectURL(file),webp:null,webpThumb:null,error:null,quality:null,width:null,height:null,origWidth:null,origHeight:null});added++;}input.value='';render();if(skipped)status(added+' image(s) added. '+skipped+' unsupported file(s) skipped.',true);else if(added)status(added+' image(s) added. Click Convert to WebP.');}
+input.addEventListener('change',e=>addFiles(e.target.files));
+dropZone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+for(const t of ['dragenter','dragover'])dropZone.addEventListener(t,e=>{e.preventDefault();if(!busy)dropZone.classList.add('dragging');});
+for(const t of ['dragleave','dragend','drop'])dropZone.addEventListener(t,e=>{e.preventDefault();dropZone.classList.remove('dragging');});
+dropZone.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+function settingsChanged(){preset.value='custom';if(state.some(x=>x.webp))status('Settings changed. Click Convert to WebP again to apply.');}
+quality.addEventListener('input',()=>{$('qualityValue').textContent=quality.value+'%';settingsChanged();});
+maxWidth.addEventListener('change',settingsChanged);
+preset.addEventListener('change',()=>{const p=preset.value;if(p==='web'){quality.value=85;maxWidth.value='1200';}if(p==='small'){quality.value=65;maxWidth.value='800';}if(p==='quality'){quality.value=95;maxWidth.value='0';}$('qualityValue').textContent=quality.value+'%';if(state.some(x=>x.webp))status('Preset changed. Click Convert to WebP again to apply.');});
+function readyCount(){return state.filter(x=>x.webp).length;}
+function totalSaving(){const done=state.filter(x=>x.webp);if(!done.length)return '';const before=done.reduce((s,x)=>s+x.file.size,0),after=done.reduce((s,x)=>s+x.webp.size,0);const pct=before?100*(before-after)/before:0;return ' Total '+sizeText(before)+' to '+sizeText(after)+', '+pct.toFixed(1)+'% saved.';}
+function render(){
+$('count').textContent='('+state.length+')';
+$('clearBtn').disabled=busy||!state.length;$('convertBtn').disabled=busy||!state.length;
+$('convertBtn').textContent=busy?'Converting...':'Convert to WebP';
+$('downloadAllBtn').disabled=busy||!readyCount();
+quality.disabled=maxWidth.disabled=preset.disabled=input.disabled=busy;
+$('summaryText').textContent=state.length?readyCount()+' converted of '+state.length+' image(s).'+totalSaving():'Add images to get started.';
+const results=$('results');results.replaceChildren();
+if(!state.length){const e=document.createElement('div');e.className='empty';e.textContent='No images selected yet.';results.append(e);return;}
+for(const item of state){
+const row=document.createElement('div');row.className='item';
+const beforeWrap=document.createElement('div');const before=document.createElement('img');before.className='preview';before.alt='Before preview of '+item.file.name;before.src=item.thumb;const bl=document.createElement('div');bl.className='preview-label';bl.textContent='Before';beforeWrap.append(before,bl);
+const afterWrap=document.createElement('div');const after=document.createElement('img');after.className='preview';after.alt=item.webp?'After WebP preview of '+item.file.name:'';after.src=item.webpThumb||item.thumb;after.style.opacity=item.webp?'1':'.35';const al=document.createElement('div');al.className='preview-label';al.textContent=item.webp?'After WebP':'After';afterWrap.append(after,al);
+const details=document.createElement('div');const fn=document.createElement('div');fn.className='filename';fn.textContent=item.file.name;
+const meta=document.createElement('div');meta.className='meta';const st=document.createElement('div');st.className='status';
+if(item.error){meta.textContent='Original: '+sizeText(item.file.size);st.textContent=item.error;st.classList.add('error');}
+else if(item.webp){const change=100*(item.file.size-item.webp.size)/item.file.size;meta.textContent=sizeText(item.file.size)+' to '+sizeText(item.webp.size)+' • '+item.quality+'% quality • '+item.origWidth+'x'+item.origHeight+' to '+item.width+'x'+item.height;st.textContent=change>=0?change.toFixed(1)+'% smaller':Math.abs(change).toFixed(1)+'% larger than original';st.classList.add('ready');}
+else{meta.textContent='Original: '+sizeText(item.file.size);st.textContent='Ready to convert';st.classList.add('queued');}
+details.append(fn,meta,st);
+const actions=document.createElement('div');actions.className='item-actions';
+if(item.webp){const d=document.createElement('button');d.type='button';d.className='small';d.textContent='Download WebP';d.disabled=busy;d.addEventListener('click',()=>saveBlob(item.webp,webpName(item.file.name)));actions.append(d);}
+const rm=document.createElement('button');rm.type='button';rm.className='remove';rm.textContent='×';rm.setAttribute('aria-label','Remove '+item.file.name);rm.disabled=busy;
+rm.addEventListener('click',()=>{const i=state.findIndex(x=>x.id===item.id);if(i!==-1){URL.revokeObjectURL(item.thumb);if(item.webpThumb)URL.revokeObjectURL(item.webpThumb);state.splice(i,1);render();}});
+actions.append(rm);row.append(beforeWrap,afterWrap,details,actions);results.append(row);
+}}
+function webpName(name){return name.replace(/\.[^.]+$/,'')+'.webp';}
+async function loadImage(file){if('createImageBitmap' in window)return await createImageBitmap(file,{imageOrientation:'from-image'});return await new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Image could not be opened'));};img.src=url;});}
+async function convert(item,q,limit){
+const image=await loadImage(item.file);
+try{
+const ow=image.width||image.naturalWidth,oh=image.height||image.naturalHeight;
+if(!ow||!oh)throw new Error('Invalid image dimensions');
+const scale=limit&&ow>limit?limit/ow:1;
+const w=Math.max(1,Math.round(ow*scale)),h=Math.max(1,Math.round(oh*scale));
+const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas is not available');
+ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,w,h);
+const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not generate WebP')),'image/webp',q/100));
+canvas.width=canvas.height=0;
+if(blob.type!=='image/webp')throw new Error('This browser does not support WebP encoding');
+item.origWidth=ow;item.origHeight=oh;item.width=w;item.height=h;
+return blob;
+}finally{if(typeof image.close==='function')image.close();}
+}
+$('convertBtn').addEventListener('click',async()=>{
+if(busy||!state.length)return;busy=true;render();let okay=0,failed=0;const q=Number(quality.value),limit=Number(maxWidth.value);
+for(let i=0;i<state.length;i++){const item=state[i];status('Converting image '+(i+1)+' of '+state.length+': '+item.file.name);
+try{item.webp=await convert(item,q,limit);item.quality=q;item.error=null;if(item.webpThumb)URL.revokeObjectURL(item.webpThumb);item.webpThumb=URL.createObjectURL(item.webp);okay++;}
+catch(err){item.webp=null;item.error=err&&err.message?err.message:'Conversion failed';failed++;}
+render();await new Promise(r=>setTimeout(r,0));}
+busy=false;render();status(okay+' image(s) converted.'+totalSaving()+(failed?' '+failed+' failed.':''),failed>0);
+});
+$('clearBtn').addEventListener('click',()=>{if(busy)return;for(const x of state){URL.revokeObjectURL(x.thumb);if(x.webpThumb)URL.revokeObjectURL(x.webpThumb);}state.length=0;render();status('All images cleared.');});
+function saveBlob(blob,name){const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),15000);}
+const crcTable=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[i]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function createZip(files){
+const enc=new TextEncoder(),parts=[],directory=[];let offset=0;const unique=new Map();const now=new Date();
+const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+const dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+function hdr(size){const buf=new Uint8Array(size);return{buf,view:new DataView(buf.buffer)};}
+function put16(v,o,n){v.setUint16(o,n,true);}function put32(v,o,n){v.setUint32(o,n>>>0,true);}
+for(const [originalName,bytes] of files){
+if(bytes.length>0xffffffff)throw new Error('Individual file exceeds the ZIP size limit');
+let name=originalName,count=unique.get(name)||0;unique.set(name,count+1);
+if(count){const ext=name.lastIndexOf('.');name=name.slice(0,ext)+' ('+(count+1)+')'+name.slice(ext);}
+const nameBytes=enc.encode(name),crc=crc32(bytes),local=hdr(30);
+put32(local.view,0,0x04034b50);put16(local.view,4,20);put16(local.view,6,0x0800);put16(local.view,8,0);put16(local.view,10,dosTime);put16(local.view,12,dosDate);
+put32(local.view,14,crc);put32(local.view,18,bytes.length);put32(local.view,22,bytes.length);put16(local.view,26,nameBytes.length);put16(local.view,28,0);
+parts.push(local.buf,nameBytes,bytes);
+const central=hdr(46);
+put32(central.view,0,0x02014b50);put16(central.view,4,20);put16(central.view,6,20);put16(central.view,8,0x0800);put16(central.view,10,0);put16(central.view,12,dosTime);put16(central.view,14,dosDate);
+put32(central.view,16,crc);put32(central.view,20,bytes.length);put32(central.view,24,bytes.length);put16(central.view,28,nameBytes.length);
+put32(central.view,42,offset);directory.push(central.buf,nameBytes);
+offset+=local.buf.length+nameBytes.length+bytes.length;
+if(offset>0xffffffff)throw new Error('ZIP is too large. Download images individually.');
+}
+const centralSize=directory.reduce((s,p)=>s+p.length,0);
+if(files.length>65535||offset+centralSize>0xffffffff)throw new Error('ZIP is too large. Download images individually.');
+const end=hdr(22);put32(end.view,0,0x06054b50);put16(end.view,8,files.length);put16(end.view,10,files.length);put32(end.view,12,centralSize);put32(end.view,16,offset);
+return new Blob([...parts,...directory,end.buf],{type:'application/zip'});
+}
+$('downloadAllBtn').addEventListener('click',async()=>{
+if(busy)return;const converted=state.filter(x=>x.webp);if(!converted.length)return;
+busy=true;render();status('Preparing your ZIP file...');
+try{const items=[];for(const x of converted)items.push([webpName(x.file.name),new Uint8Array(await x.webp.arrayBuffer())]);saveBlob(createZip(items),'converted-webp-images.zip');status(converted.length+' WebP image(s) packaged in a ZIP file.');}
+catch(e){status('Could not create ZIP: '+(e.message||e),true);}
+finally{busy=false;render();}
+});
+render();
+})();
+</script>
+</body>
+</html>
